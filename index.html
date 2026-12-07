@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/iqkww5.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="https://files.catbox.moe/iqkww5.jpg" />
+  <link rel="apple-touch-icon" href="https://files.catbox.moe/iqkww5.jpg" />
+  <title>Penginputan Data - Lembaga Pendidikan Ma'arif NU Se-Banyuwangi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root {
+      --nu-green: #046A38;
+      --nu-green-dark: #024B27;
+      --nu-green-light: #E8F5EE;
+      --nu-gold: #D4AF37;
+      --bg-page: #F3F6F4;
+      --surface: #FFFFFF;
+      --text-main: #18231D;
+      --text-muted: #5A6B62;
+      --border: #DCE5DF;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --shadow-sm: 0 2px 8px rgba(4, 106, 56, 0.06);
+      --shadow-md: 0 10px 30px rgba(4, 106, 56, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: linear-gradient(135deg, var(--nu-green-dark) 0%, var(--nu-green) 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 26px;
+      text-align: center;
+      border-bottom: 4px solid var(--nu-gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .badge-nu {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: #FDF6D8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .app-header p {
+      font-size: clamp(0.92rem, 2vw, 1.12rem);
+      font-weight: 500;
+      color: #DDF3E6;
+    }
+
+    /* MAIN CONTAINER */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HOME MENU */
+    .home-intro {
+      text-align: center;
+      margin: 12px auto 26px;
+      max-width: 640px;
+    }
+
+    .home-intro h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .home-intro p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .menu-card:hover {
+      border-color: var(--nu-green);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--nu-green-light);
+      color: var(--nu-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .menu-card:hover .menu-icon {
+      background: var(--nu-green);
+      color: #FFFFFF;
+    }
+
+    .menu-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 260px;
+    }
+
+    /* TOP NAVIGATION BAR IN SUB-PAGES */
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--nu-green);
+      color: var(--nu-green);
+      background: var(--nu-green-light);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .tab-btn.active {
+      background: var(--nu-green);
+      border-color: var(--nu-green);
+      color: #FFFFFF;
+    }
+
+    /* CARD CONTAINER */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--nu-green-dark);
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* KECAMATAN SELECTOR GRID (25 PILIHAN) */
+    .kecamatan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kec-pill {
+      background: #F8FAF9;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+
+    .kec-pill:hover {
+      border-color: var(--nu-green);
+      background: var(--nu-green-light);
+    }
+
+    .kec-pill.selected {
+      background: var(--nu-green);
+      border-color: var(--nu-green);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(4, 106, 56, 0.22);
+    }
+
+    .kec-pill span.num {
+      font-size: 0.74rem;
+      opacity: 0.75;
+      font-weight: 700;
+    }
+
+    /* FORM INPUT */
+    .form-box {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+      display: none;
+    }
+
+    .form-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .selected-banner {
+      background: var(--nu-green-light);
+      border-left: 4px solid var(--nu-green);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .selected-banner strong {
+      color: var(--nu-green-dark);
+      font-size: 0.96rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .req-star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .opt-tag {
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--nu-green);
+      box-shadow: 0 0 0 3px rgba(4, 106, 56, 0.14);
+    }
+
+    .form-control.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .form-actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--nu-green);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+      box-shadow: 0 4px 14px rgba(4, 106, 56, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--nu-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #F1F5F3;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* DATABASE TOOLBAR & EKSPOR */
+    .db-toolbar {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+    }
+
+    .search-wrapper input:focus {
+      outline: none;
+      border-color: var(--nu-green);
+      box-shadow: 0 0 0 3px rgba(4, 106, 56, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .db-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--nu-green-dark);
+      background: var(--nu-green-light);
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-export-xlsx {
+      background: #0F766E;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-export-xlsx:hover:not(:disabled) {
+      background: #115E59;
+    }
+
+    .btn-export-pdf {
+      background: #B91C1C;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-export-pdf:hover:not(:disabled) {
+      background: #991B1B;
+    }
+
+    .btn-export-xlsx:disabled,
+    .btn-export-pdf:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* AKSI TABEL EDIT & HAPUS */
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .btn-edit {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-edit:hover {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .btn-delete {
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-delete:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .btn-danger-solid {
+      background: #DC2626;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-solid:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* REKAP KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-box {
+      background: #F8FAF9;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .kpi-box.highlight {
+      background: var(--nu-green-light);
+      border-color: var(--nu-green);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--nu-green-dark);
+    }
+
+    /* RESPONSIVE TABLE */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: var(--nu-green);
+      color: #FFFFFF;
+    }
+
+    th {
+      padding: 13px 14px;
+      text-align: left;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #FAFDFB;
+    }
+
+    tbody tr:hover {
+      background: var(--nu-green-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 20, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 430px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .edit-modal-card {
+      max-width: 560px;
+      text-align: left;
+    }
+
+    .edit-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edit-modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--nu-green-dark);
+      margin: 0;
+    }
+
+    .btn-close-x {
+      background: #F3F4F6;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .modal-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .modal-icon.warn {
+      background: #FEF2F2;
+      color: var(--danger);
+      border: 2px solid #FECACA;
+    }
+
+    .modal-icon.success {
+      background: var(--nu-green-light);
+      color: var(--nu-green);
+      border: 2px solid #A7F3D0;
+    }
+
+    .modal-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .modal-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER WATERMARK */
+    .app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--nu-green-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* MOBILE OPTIMIZATION */
+    @media (max-width: 820px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .kecamatan-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .form-actions button,
+      .export-group button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="badge-nu">Sistem Pendataan Terpadu</div>
+      <h1>Penginputan Data</h1>
+      <p>Lembaga Pendidikan Ma'arif NU Se-Banyuwangi</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- 1. TAMPILAN AWAL -->
+    <section id="view-home" class="view-section active">
+      <div class="home-intro">
+        <h2>Selamat Datang di Portal Pendataan</h2>
+        <p>Pilih menu di bawah untuk menginput data baru, memeriksa database per kecamatan, atau melihat rekap statistik 25 kecamatan.</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card" onclick="navigateTo('input')">
+          <div class="menu-icon">+</div>
+          <h3>Input Data</h3>
+          <p>Tambahkan data lembaga baru berdasarkan 25 sheet kecamatan di spreadsheet master.</p>
+        </div>
+
+        <div class="menu-card" onclick="navigateTo('database')">
+          <div class="menu-icon">☰</div>
+          <h3>Data Base</h3>
+          <p>Lihat, cari, edit, hapus, serta unduh data Excel/PDF per kecamatan.</p>
+        </div>
+
+        <div class="menu-card" onclick="navigateTo('summary')">
+          <div class="menu-icon">∑</div>
+          <h3>Rekap 25 Kecamatan</h3>
+          <p>Pantau total lembaga pendidikan dan rekap jumlah data dari seluruh 25 kecamatan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN INPUT DATA -->
+    <section id="view-input" class="view-section">
+      <div class="sub-nav">
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali ke Beranda</button>
+        <div class="nav-tabs">
+          <button type="button" class="tab-btn active" onclick="navigateTo('input')">Input Data</button>
+          <button type="button" class="tab-btn" onclick="navigateTo('database')">Data Base</button>
+          <button type="button" class="tab-btn" onclick="navigateTo('summary')">Rekap 25 Kec.</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Langkah 1: Pilih Kecamatan (25 Sheet Master)</h2>
+        <p class="card-subtitle">Pilih kecamatan tujuan sesuai dengan sheet pada file master spreadsheet.</p>
+
+        <div id="input-kecamatan-grid" class="kecamatan-grid"></div>
+
+        <div id="input-form-container" class="form-box">
+          <div class="selected-banner">
+            <span>Sheet Tujuan: <strong id="selected-sheet-label">-</strong></span>
+            <span style="font-size: 0.82rem; color: var(--nu-green-dark);">Tanda (<span class="req-star">*</span>) wajib diisi</span>
+          </div>
+
+          <form id="school-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="f-npsn">NPSN <span class="req-star">*</span></label>
+                <input type="text" id="f-npsn" class="form-control" placeholder="Contoh: 69745403" inputmode="numeric" />
+              </div>
+
+              <div class="form-group">
+                <label for="f-nama-sekolah">Nama Sekolah <span class="req-star">*</span></label>
+                <input type="text" id="f-nama-sekolah" class="form-control" placeholder="Contoh: MI Ma'arif NU ..." />
+              </div>
+
+              <div class="form-group">
+                <label for="f-desa">Desa <span class="req-star">*</span></label>
+                <input type="text" id="f-desa" class="form-control" placeholder="Masukkan nama desa" />
+              </div>
+
+              <div class="form-group">
+                <label for="f-kecamatan">Kecamatan <span class="req-star">*</span></label>
+                <input type="text" id="f-kecamatan" class="form-control" placeholder="Nama kecamatan" />
+              </div>
+
+              <div class="form-group">
+                <label for="f-kepsek">Nama Kepala Sekolah <span class="req-star">*</span></label>
+                <input type="text" id="f-kepsek" class="form-control" placeholder="Contoh: Sulis Setyowati, S.Pd." />
+              </div>
+
+              <div class="form-group">
+                <label for="f-nip">NIP Kepala Sekolah <span class="opt-tag">(jika ada)</span></label>
+                <input type="text" id="f-nip" class="form-control" placeholder="Kosongkan jika tidak ada" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit" class="btn-primary">Simpan Data ke Master</button>
+              <button type="button" class="btn-secondary" onclick="resetFormFields()">Reset Isian</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN DATA BASE -->
+    <section id="view-database" class="view-section">
+      <div class="sub-nav">
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali ke Beranda</button>
+        <div class="nav-tabs">
+          <button type="button" class="tab-btn" onclick="navigateTo('input')">Input Data</button>
+          <button type="button" class="tab-btn active" onclick="navigateTo('database')">Data Base</button>
+          <button type="button" class="tab-btn" onclick="navigateTo('summary')">Rekap 25 Kec.</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Data Base Lembaga Pendidikan Ma'arif NU</h2>
+        <p class="card-subtitle">Pilih salah satu dari 25 kecamatan di bawah ini untuk menampilkan data.</p>
+
+        <div id="db-kecamatan-grid" class="kecamatan-grid"></div>
+
+        <div id="db-content-area" style="display: none;">
+          <div class="db-toolbar">
+            <div class="search-wrapper">
+              <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="text" id="db-search-input" placeholder="Cari NPSN, Nama Sekolah, Desa, atau Kepala Sekolah..." oninput="filterDatabaseTable()" />
+            </div>
+
+            <div class="db-stats" id="db-count-badge">Kecamatan: - (0 Data)</div>
+
+            <div class="export-group">
+              <button type="button" id="btn-export-xlsx" class="btn-export-xlsx" onclick="exportToExcel()" disabled>⬇ Excel (.xlsx)</button>
+              <button type="button" id="btn-export-pdf" class="btn-export-pdf" onclick="exportToPdf()" disabled>⬇ PDF (.pdf)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 55px;">No</th>
+                  <th>NPSN</th>
+                  <th>Nama Sekolah</th>
+                  <th>Desa</th>
+                  <th>Kecamatan</th>
+                  <th>Nama Kepala Sekolah</th>
+                  <th>NIP Kepala Sekolah (jika ada)</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="db-table-body">
+                <tr>
+                  <td colspan="8" class="empty-state">Pilih kecamatan di atas untuk memuat data.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN REKAP 25 KECAMATAN -->
+    <section id="view-summary" class="view-section">
+      <div class="sub-nav">
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali ke Beranda</button>
+        <div class="nav-tabs">
+          <button type="button" class="tab-btn" onclick="navigateTo('input')">Input Data</button>
+          <button type="button" class="tab-btn" onclick="navigateTo('database')">Data Base</button>
+          <button type="button" class="tab-btn active" onclick="navigateTo('summary')">Rekap 25 Kec.</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+          <div>
+            <h2 class="card-title">Ringkasan & Statistik Seluruh Kecamatan</h2>
+            <p class="card-subtitle" style="margin-bottom:0;">Akumulasi jumlah lembaga pendidikan dari 25 sheet kecamatan se-Banyuwangi.</p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="loadSummaryStats()">↻ Muat Ulang Rekap</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box highlight">
+            <div class="kpi-label">Total Seluruh Lembaga</div>
+            <div class="kpi-value" id="stat-total-sekolah">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Kecamatan Terisi Data</div>
+            <div class="kpi-value" id="stat-kec-terisi">0 / 25</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Kepsek Tercatat NIP</div>
+            <div class="kpi-value" id="stat-total-nip">0</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 55px;">No</th>
+                <th>Kecamatan</th>
+                <th>Jumlah Sekolah</th>
+                <th>Kepsek dgn NIP</th>
+                <th>Persentase Total</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body">
+              <tr>
+                <td colspan="5" class="empty-state">Membuka rekap statistik...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WATERMARK -->
+  <footer class="app-footer">
+    Powered by Ma'arif NU Tegaldlimo
+  </footer>
+
+  <!-- MODAL NOTIFIKASI -->
+  <div id="popup-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div id="modal-icon" class="modal-icon warn">!</div>
+      <h3 id="modal-title">Peringatan</h3>
+      <p id="modal-message">Pesan notifikasi</p>
+      <div class="modal-actions" id="modal-actions">
+        <button type="button" class="btn-primary" onclick="closeModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FORM EDIT DATA -->
+  <div id="edit-modal" class="modal-overlay" onclick="closeEditModalOnBackdrop(event)">
+    <div class="modal-card edit-modal-card">
+      <div class="edit-modal-header">
+        <h3>Edit Data Lembaga (<span id="edit-kec-label">-</span>)</h3>
+        <button type="button" class="btn-close-x" onclick="closeEditModal()">✕</button>
+      </div>
+
+      <form id="edit-school-form" novalidate>
+        <input type="hidden" id="edit-sheet-row" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="e-npsn">NPSN <span class="req-star">*</span></label>
+            <input type="text" id="e-npsn" class="form-control" inputmode="numeric" />
+          </div>
+
+          <div class="form-group">
+            <label for="e-nama-sekolah">Nama Sekolah <span class="req-star">*</span></label>
+            <input type="text" id="e-nama-sekolah" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="e-desa">Desa <span class="req-star">*</span></label>
+            <input type="text" id="e-desa" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="e-kecamatan">Kecamatan <span class="req-star">*</span></label>
+            <input type="text" id="e-kecamatan" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="e-kepsek">Nama Kepala Sekolah <span class="req-star">*</span></label>
+            <input type="text" id="e-kepsek" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label for="e-nip">NIP Kepala Sekolah <span class="opt-tag">(jika ada)</span></label>
+            <input type="text" id="e-nip" class="form-control" placeholder="Kosongkan jika tidak ada" />
+          </div>
+        </div>
+
+        <div class="form-actions" style="justify-content: flex-end;">
+          <button type="button" class="btn-secondary" onclick="closeEditModal()">Batal</button>
+          <button type="submit" id="btn-save-edit" class="btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS DATA -->
+  <div id="delete-modal" class="modal-overlay" onclick="closeDeleteModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-icon warn">🗑</div>
+      <h3>Hapus Data Lembaga?</h3>
+      <p id="delete-modal-message">Apakah Anda yakin ingin menghapus baris data ini dari master spreadsheet?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Batal</button>
+        <button type="button" id="btn-confirm-delete" class="btn-danger-solid" onclick="executeDeleteRow()">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIOhnzs9Poect0LmBOCbc2I3UrfTzyPHomd1nbYpru3UudSe0z_NSFAOE0MOaHVpK5/exec";
+
+    const KECAMATAN_LIST = [
+      "Tegaldlimo", "Purwoharjo", "Muncar", "Srono", "Cluring",
+      "Genteng", "Gambiran", "Bangorejo", "Tegalsari", "Siliragung",
+      "Pesanggaran", "Glenmore", "Kalibaru", "Sempu", "Songgon",
+      "Rogojampi", "Singojuruh", "Kabat", "Blimbingsari", "Banyuwangi",
+      "Giri", "Glagah", "Licin", "Kalipuro", "Wongsorejo"
+    ];
+
+    let selectedInputKecamatan = "";
+    let selectedDbKecamatan = "";
+    let currentDbRecords = [];
+    let displayedDbRecords = [];
+    let pendingDeleteItem = null;
+
+    function initKecamatanButtons() {
+      const inputGrid = document.getElementById("input-kecamatan-grid");
+      const dbGrid = document.getElementById("db-kecamatan-grid");
+      inputGrid.innerHTML = "";
+      dbGrid.innerHTML = "";
+
+      KECAMATAN_LIST.forEach((kec, index) => {
+        const btnIn = document.createElement("button");
+        btnIn.type = "button";
+        btnIn.className = "kec-pill";
+        btnIn.dataset.kec = kec;
+        btnIn.innerHTML = `<span>${kec}</span><span class="num">#${index + 1}</span>`;
+        btnIn.onclick = () => selectInputKecamatan(kec);
+        inputGrid.appendChild(btnIn);
+
+        const btnDb = document.createElement("button");
+        btnDb.type = "button";
+        btnDb.className = "kec-pill";
+        btnDb.dataset.kec = kec;
+        btnDb.innerHTML = `<span>${kec}</span><span class="num">#${index + 1}</span>`;
+        btnDb.onclick = () => selectDbKecamatan(kec);
+        dbGrid.appendChild(btnDb);
+      });
+    }
+
+    function navigateTo(view) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${view}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (view === "summary") {
+        loadSummaryStats();
+      }
+    }
+
+    function isValidNpsnFormat(npsn) {
+      return /^\d{8}$/.test(String(npsn || "").trim());
+    }
+
+    function selectInputKecamatan(kec) {
+      selectedInputKecamatan = kec;
+      document.querySelectorAll("#input-kecamatan-grid .kec-pill").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.kec === kec);
+      });
+
+      document.getElementById("selected-sheet-label").textContent = kec;
+      document.getElementById("f-kecamatan").value = kec;
+
+      const formContainer = document.getElementById("input-form-container");
+      formContainer.classList.add("visible");
+      formContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetFormFields() {
+      document.getElementById("f-npsn").value = "";
+      document.getElementById("f-nama-sekolah").value = "";
+      document.getElementById("f-desa").value = "";
+      document.getElementById("f-kecamatan").value = selectedInputKecamatan;
+      document.getElementById("f-kepsek").value = "";
+      document.getElementById("f-nip").value = "";
+      document.querySelectorAll(".form-control").forEach(el => el.classList.remove("invalid"));
+    }
+
+    document.getElementById("school-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      if (!selectedInputKecamatan) {
+        showPopup("warn", "Belum Berhasil Diinput", "Silakan pilih salah satu kecamatan terlebih dahulu.");
+        return;
+      }
+
+      const requiredFields = [
+        { id: "f-npsn", label: "NPSN" },
+        { id: "f-nama-sekolah", label: "Nama Sekolah" },
+        { id: "f-desa", label: "Desa" },
+        { id: "f-kecamatan", label: "Kecamatan" },
+        { id: "f-kepsek", label: "Nama Kepala Sekolah" }
+      ];
+
+      let emptyFields = [];
+      requiredFields.forEach(field => {
+        const el = document.getElementById(field.id);
+        if (!el.value.trim()) {
+          el.classList.add("invalid");
+          emptyFields.push(field.label);
+        } else {
+          el.classList.remove("invalid");
+        }
+      });
+
+      if (emptyFields.length > 0) {
+        showPopup(
+          "warn",
+          "Belum Berhasil Diinput!",
+          "Kolom wajib berikut belum terisi: " + emptyFields.join(", ") + ". Mohon lengkapi seluruh kolom wajib."
+        );
+        return;
+      }
+
+      const npsnVal = document.getElementById("f-npsn").value.trim();
+      if (!isValidNpsnFormat(npsnVal)) {
+        document.getElementById("f-npsn").classList.add("invalid");
+        showPopup("warn", "Format NPSN Tidak Valid", "NPSN harus terdiri dari 8 digit angka (contoh: 69745403).");
+        return;
+      }
+
+      const payload = {
+        action: "create",
+        sheetKecamatan: selectedInputKecamatan,
+        npsn: npsnVal,
+        namaSekolah: document.getElementById("f-nama-sekolah").value.trim(),
+        desa: document.getElementById("f-desa").value.trim(),
+        kecamatan: document.getElementById("f-kecamatan").value.trim(),
+        namaKepsek: document.getElementById("f-kepsek").value.trim(),
+        nipKepsek: document.getElementById("f-nip").value.trim()
+      };
+
+      const btnSubmit = document.getElementById("btn-submit");
+      const originalBtnHtml = btnSubmit.innerHTML;
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = `<span class="spinner"></span> Menyimpan Data...`;
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          const targetKec = selectedInputKecamatan;
+          resetFormFields();
+          showPopup(
+            "success",
+            "Berhasil Diinput!",
+            `Data "${payload.namaSekolah}" telah tersimpan ke sheet ${targetKec} dan otomatis tampil di menu Data Base.`,
+            true,
+            targetKec
+          );
+        } else {
+          if (result.code === "DUPLICATE_NPSN") {
+            document.getElementById("f-npsn").classList.add("invalid");
+          }
+          showPopup("warn", "Belum Berhasil Diinput", result.message || "Gagal menyimpan data ke Spreadsheet.");
+        }
+      } catch (err) {
+        showPopup("warn", "Koneksi Gagal", "Tidak dapat terhubung ke server Google Sheets. Periksa koneksi internet atau izin Web App.");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = originalBtnHtml;
+      }
+    });
+
+    async function selectDbKecamatan(kec) {
+      selectedDbKecamatan = kec;
+      document.querySelectorAll("#db-kecamatan-grid .kec-pill").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.kec === kec);
+      });
+
+      document.getElementById("db-content-area").style.display = "block";
+      document.getElementById("db-search-input").value = "";
+      document.getElementById("db-count-badge").textContent = `Kecamatan: ${kec} (Memuat...)`;
+      document.getElementById("btn-export-xlsx").disabled = true;
+      document.getElementById("btn-export-pdf").disabled = true;
+      document.getElementById("db-table-body").innerHTML = `
+        <tr><td colspan="8" class="empty-state">Sedang mengambil data dari sheet ${kec}...</td></tr>
+      `;
+
+      try {
+        const url = `${SCRIPT_URL}?action=get&kecamatan=${encodeURIComponent(kec)}&_t=${Date.now()}`;
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (result.status === "success") {
+          currentDbRecords = result.data || [];
+          renderDatabaseTable(currentDbRecords);
+        } else {
+          currentDbRecords = [];
+          renderDatabaseTable([]);
+        }
+      } catch (err) {
+        document.getElementById("db-table-body").innerHTML = `
+          <tr><td colspan="8" class="empty-state">Gagal memuat data dari Spreadsheet. Periksa koneksi internet Anda.</td></tr>
+        `;
+      }
+    }
+
+    function renderDatabaseTable(records) {
+      displayedDbRecords = Array.isArray(records) ? records : [];
+      const tbody = document.getElementById("db-table-body");
+      const badge = document.getElementById("db-count-badge");
+      const btnXlsx = document.getElementById("btn-export-xlsx");
+      const btnPdf = document.getElementById("btn-export-pdf");
+
+      badge.textContent = `Kecamatan: ${selectedDbKecamatan} (${displayedDbRecords.length} Data)`;
+
+      const hasRows = displayedDbRecords.length > 0;
+      if (btnXlsx) btnXlsx.disabled = !hasRows;
+      if (btnPdf) btnPdf.disabled = !hasRows;
+
+      if (!hasRows) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="empty-state">Belum ada data lembaga pada kecamatan <strong>${escapeHtml(selectedDbKecamatan)}</strong>.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = displayedDbRecords.map((item, idx) => `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td>${escapeHtml(item.npsn)}</td>
+          <td><strong>${escapeHtml(item.namaSekolah)}</strong></td>
+          <td>${escapeHtml(item.desa)}</td>
+          <td>${escapeHtml(item.kecamatan)}</td>
+          <td>${escapeHtml(item.namaKepsek)}</td>
+          <td>${item.nipKepsek ? escapeHtml(item.nipKepsek) : '<span style="color:#9CA3AF;">-</span>'}</td>
+          <td>
+            <div class="action-group">
+              <button type="button" class="btn-edit" onclick="openEditModal(${item.sheetRow})">Edit</button>
+              <button type="button" class="btn-delete" onclick="openDeleteModal(${item.sheetRow})">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function filterDatabaseTable() {
+      const keyword = document.getElementById("db-search-input").value.toLowerCase().trim();
+      if (!keyword) {
+        renderDatabaseTable(currentDbRecords);
+        return;
+      }
+
+      const filtered = currentDbRecords.filter(item =>
+        String(item.npsn).toLowerCase().includes(keyword) ||
+        String(item.namaSekolah).toLowerCase().includes(keyword) ||
+        String(item.desa).toLowerCase().includes(keyword) ||
+        String(item.kecamatan).toLowerCase().includes(keyword) ||
+        String(item.namaKepsek).toLowerCase().includes(keyword) ||
+        String(item.nipKepsek).toLowerCase().includes(keyword)
+      );
+
+      renderDatabaseTable(filtered);
+    }
+
+    // EDIT
+    function openEditModal(sheetRow) {
+      const item = currentDbRecords.find(r => Number(r.sheetRow) === Number(sheetRow));
+      if (!item) return;
+
+      document.getElementById("edit-kec-label").textContent = selectedDbKecamatan;
+      document.getElementById("edit-sheet-row").value = item.sheetRow;
+      document.getElementById("e-npsn").value = item.npsn || "";
+      document.getElementById("e-nama-sekolah").value = item.namaSekolah || "";
+      document.getElementById("e-desa").value = item.desa || "";
+      document.getElementById("e-kecamatan").value = item.kecamatan || selectedDbKecamatan;
+      document.getElementById("e-kepsek").value = item.namaKepsek || "";
+      document.getElementById("e-nip").value = item.nipKepsek || "";
+
+      ["e-npsn", "e-nama-sekolah", "e-desa", "e-kecamatan", "e-kepsek"].forEach(id => {
+        document.getElementById(id).classList.remove("invalid");
+      });
+
+      document.getElementById("edit-modal").classList.add("show");
+    }
+
+    function closeEditModal() {
+      document.getElementById("edit-modal").classList.remove("show");
+    }
+
+    function closeEditModalOnBackdrop(e) {
+      if (e.target.id === "edit-modal") closeEditModal();
+    }
+
+    document.getElementById("edit-school-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const reqChecks = [
+        { id: "e-npsn", label: "NPSN" },
+        { id: "e-nama-sekolah", label: "Nama Sekolah" },
+        { id: "e-desa", label: "Desa" },
+        { id: "e-kecamatan", label: "Kecamatan" },
+        { id: "e-kepsek", label: "Nama Kepala Sekolah" }
+      ];
+
+      const missing = [];
+      reqChecks.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (!el.value.trim()) {
+          el.classList.add("invalid");
+          missing.push(f.label);
+        } else {
+          el.classList.remove("invalid");
+        }
+      });
+
+      if (missing.length > 0) {
+        showPopup("warn", "Belum Berhasil Diperbarui!", "Kolom wajib berikut belum terisi: " + missing.join(", ") + ".");
+        return;
+      }
+
+      const editNpsnVal = document.getElementById("e-npsn").value.trim();
+      if (!isValidNpsnFormat(editNpsnVal)) {
+        document.getElementById("e-npsn").classList.add("invalid");
+        showPopup("warn", "Format NPSN Tidak Valid", "NPSN harus terdiri dari 8 digit angka (contoh: 69745403).");
+        return;
+      }
+
+      const payload = {
+        action: "update",
+        sheetKecamatan: selectedDbKecamatan,
+        sheetRow: Number(document.getElementById("edit-sheet-row").value),
+        npsn: editNpsnVal,
+        namaSekolah: document.getElementById("e-nama-sekolah").value.trim(),
+        desa: document.getElementById("e-desa").value.trim(),
+        kecamatan: document.getElementById("e-kecamatan").value.trim(),
+        namaKepsek: document.getElementById("e-kepsek").value.trim(),
+        nipKepsek: document.getElementById("e-nip").value.trim()
+      };
+
+      const btnSave = document.getElementById("btn-save-edit");
+      const origHtml = btnSave.innerHTML;
+      btnSave.disabled = true;
+      btnSave.innerHTML = `<span class="spinner"></span> Menyimpan...`;
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          closeEditModal();
+          await selectDbKecamatan(selectedDbKecamatan);
+          showPopup("success", "Berhasil Diperbarui!", result.message);
+        } else {
+          if (result.code === "DUPLICATE_NPSN") {
+            document.getElementById("e-npsn").classList.add("invalid");
+          }
+          showPopup("warn", "Gagal Memperbarui", result.message || "Terjadi kesalahan saat menyimpan perubahan.");
+        }
+      } catch (err) {
+        showPopup("warn", "Koneksi Gagal", "Tidak dapat terhubung ke server Google Sheets.");
+      } finally {
+        btnSave.disabled = false;
+        btnSave.innerHTML = origHtml;
+      }
+    });
+
+    // HAPUS
+    function openDeleteModal(sheetRow) {
+      const item = currentDbRecords.find(r => Number(r.sheetRow) === Number(sheetRow));
+      if (!item) return;
+      pendingDeleteItem = item;
+      document.getElementById("delete-modal-message").innerHTML =
+        `Hapus data <strong>${escapeHtml(item.namaSekolah)}</strong> (NPSN: ${escapeHtml(item.npsn)}) dari sheet <strong>${escapeHtml(selectedDbKecamatan)}</strong>?`;
+      document.getElementById("delete-modal").classList.add("show");
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteItem = null;
+      document.getElementById("delete-modal").classList.remove("show");
+    }
+
+    function closeDeleteModalOnBackdrop(e) {
+      if (e.target.id === "delete-modal") closeDeleteModal();
+    }
+
+    async function executeDeleteRow() {
+      if (!pendingDeleteItem) return;
+      const btnDel = document.getElementById("btn-confirm-delete");
+      const origText = btnDel.textContent;
+      btnDel.disabled = true;
+      btnDel.textContent = "Menghapus...";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "delete",
+            sheetKecamatan: selectedDbKecamatan,
+            sheetRow: Number(pendingDeleteItem.sheetRow)
+          })
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          closeDeleteModal();
+          await selectDbKecamatan(selectedDbKecamatan);
+          showPopup("success", "Data Terhapus!", result.message);
+        } else {
+          showPopup("warn", "Gagal Menghapus", result.message || "Tidak dapat menghapus baris data.");
+        }
+      } catch (err) {
+        showPopup("warn", "Koneksi Gagal", "Tidak dapat terhubung ke server Google Sheets.");
+      } finally {
+        btnDel.disabled = false;
+        btnDel.textContent = origText;
+      }
+    }
+
+    // REKAP 25 KECAMATAN
+    async function loadSummaryStats() {
+      const tbody = document.getElementById("summary-table-body");
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Menghitung statistik seluruh 25 kecamatan...</td></tr>`;
+
+      try {
+        const url = `${SCRIPT_URL}?action=summary&_t=${Date.now()}`;
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (result.status !== "success") {
+          tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${escapeHtml(result.message)}</td></tr>`;
+          return;
+        }
+
+        const totalAll = result.totals.totalSekolah || 0;
+        document.getElementById("stat-total-sekolah").textContent = totalAll;
+        document.getElementById("stat-kec-terisi").textContent = `${result.totals.kecamatanTerisi} / ${result.totals.totalKecamatan}`;
+        document.getElementById("stat-total-nip").textContent = result.totals.totalDenganNip || 0;
+
+        const rows = result.rows || [];
+        tbody.innerHTML = rows.map(r => {
+          const pct = totalAll > 0 ? ((r.jumlahSekolah / totalAll) * 100).toFixed(1) + "%" : "0.0%";
+          return `
+            <tr style="cursor:pointer;" onclick="goToDatabaseWithKec('${escapeHtml(r.kecamatan)}')">
+              <td><strong>${r.no}</strong></td>
+              <td><strong>${escapeHtml(r.kecamatan)}</strong></td>
+              <td>${r.jumlahSekolah}</td>
+              <td>${r.denganNip}</td>
+              <td>${pct}</td>
+            </tr>
+          `;
+        }).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Gagal memuat rekap statistik. Periksa koneksi internet Anda.</td></tr>`;
+      }
+    }
+
+    // EKSPOR EXCEL & PDF
+    function exportToExcel() {
+      if (!selectedDbKecamatan || displayedDbRecords.length === 0) return;
+      if (typeof XLSX === "undefined") {
+        showPopup("warn", "Pustaka Belum Dimuat", "Pustaka Excel gagal dimuat. Periksa koneksi internet Anda.");
+        return;
+      }
+
+      const rowsForSheet = displayedDbRecords.map((item, index) => ({
+        "No": index + 1,
+        "NPSN": String(item.npsn || ""),
+        "Nama Sekolah": item.namaSekolah || "",
+        "Desa": item.desa || "",
+        "Kecamatan": item.kecamatan || selectedDbKecamatan,
+        "Nama Kepala Sekolah": item.namaKepsek || "",
+        "NIP Kepala Sekolah (jika ada)": item.nipKepsek ? String(item.nipKepsek) : ""
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(rowsForSheet);
+      worksheet["!cols"] = [
+        { wch: 6 }, { wch: 14 }, { wch: 30 }, { wch: 18 }, { wch: 18 }, { wch: 28 }, { wch: 24 }
+      ];
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, selectedDbKecamatan.substring(0, 31));
+      XLSX.writeFile(workbook, `Data_Maarif_NU_${selectedDbKecamatan.replace(/\s+/g, "_")}.xlsx`);
+    }
+
+    function exportToPdf() {
+      if (!selectedDbKecamatan || displayedDbRecords.length === 0) return;
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showPopup("warn", "Pustaka Belum Dimuat", "Pustaka PDF gagal dimuat. Periksa koneksi internet Anda.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(14);
+      doc.setTextColor(2, 75, 39);
+      doc.text("DATA LEMBAGA PENDIDIKAN MA'ARIF NU SE-BANYUWANGI", 14, 15);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(80, 95, 88);
+      doc.text(`Kecamatan: ${selectedDbKecamatan}   |   Jumlah Lembaga: ${displayedDbRecords.length}`, 14, 21);
+
+      const tableBody = displayedDbRecords.map((item, index) => [
+        String(index + 1),
+        String(item.npsn || ""),
+        String(item.namaSekolah || ""),
+        String(item.desa || ""),
+        String(item.kecamatan || selectedDbKecamatan),
+        String(item.namaKepsek || ""),
+        item.nipKepsek ? String(item.nipKepsek) : "-"
+      ]);
+
+      doc.autoTable({
+        startY: 26,
+        head: [["No", "NPSN", "Nama Sekolah", "Desa", "Kecamatan", "Nama Kepala Sekolah", "NIP Kepala Sekolah (jika ada)"]],
+        body: tableBody,
+        theme: "grid",
+        headStyles: { fillColor: [4, 106, 56], textColor: [255, 255, 255], fontStyle: "bold", fontSize: 9 },
+        bodyStyles: { fontSize: 8.5, textColor: [24, 35, 29] },
+        alternateRowStyles: { fillColor: [245, 250, 247] },
+        margin: { left: 14, right: 14, bottom: 16 },
+        didDrawPage: function (data) {
+          const pageCount = doc.internal.getNumberOfPages();
+          const pageHeight = doc.internal.pageSize.getHeight();
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.setTextColor(4, 106, 56);
+          doc.text("Powered by Ma'arif NU Tegaldlimo", 14, pageHeight - 8);
+
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(110, 120, 115);
+          doc.text(`Halaman ${data.pageNumber} dari ${pageCount}`, doc.internal.pageSize.getWidth() - 14, pageHeight - 8, { align: "right" });
+        }
+      });
+
+      doc.save(`Data_Maarif_NU_${selectedDbKecamatan.replace(/\s+/g, "_")}.pdf`);
+    }
+
+    // POPUP
+    function showPopup(type, title, message, showGoToDb = false, targetKec = "") {
+      const iconEl = document.getElementById("modal-icon");
+      iconEl.className = `modal-icon ${type}`;
+      iconEl.textContent = type === "success" ? "✓" : "!";
+
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+
+      const actionsEl = document.getElementById("modal-actions");
+      if (showGoToDb) {
+        actionsEl.innerHTML = `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Input Lagi</button>
+          <button type="button" class="btn-primary" onclick="goToDatabaseWithKec('${targetKec}')">Lihat di Data Base</button>
+        `;
+      } else {
+        actionsEl.innerHTML = `<button type="button" class="btn-primary" onclick="closeModal()">Mengerti</button>`;
+      }
+
+      document.getElementById("popup-modal").classList.add("show");
+    }
+
+    function goToDatabaseWithKec(kec) {
+      closeModal();
+      navigateTo("database");
+      selectDbKecamatan(kec);
+    }
+
+    function closeModal() {
+      document.getElementById("popup-modal").classList.remove("show");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "popup-modal") closeModal();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    initKecamatanButtons();
+  </script>
+</body>
+</html>
